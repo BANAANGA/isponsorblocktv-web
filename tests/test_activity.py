@@ -412,13 +412,15 @@ class ActivityStoreTests(unittest.TestCase):
                 )
                 """
             )
+            # Use a recent timestamp so the row stays inside the stats window.
+            recent = (datetime.now(UTC) - timedelta(days=1)).isoformat()
             connection.execute(
                 """
                 INSERT INTO video_history
                     (video_id, title, device, started_at, last_seen_at, watched_seconds)
-                VALUES ('video-1', 'Video', 'Living room',
-                    '2026-10-15T12:00:00+00:00', '2026-10-15T12:00:00+00:00', 45)
-                """
+                VALUES ('video-1', 'Video', 'Living room', ?, ?, 45)
+                """,
+                (recent, recent),
             )
 
         migrated = ActivityStore(legacy_path)
