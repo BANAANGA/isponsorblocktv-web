@@ -10,11 +10,11 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-only"
 dependencies = [
-    "fastapi>=0.115,<1",
+    "fastapi>=0.168.3,<1",
     "itsdangerous>=2.2,<3",
-    "uvicorn[standard]>=0.34,<1",
+    "uvicorn[standard]>=0.58,<1",
     "iSponsorBlockTV==2.11.0",
-    "certifi>=2026.10.18",
+    "certifi>=2026.11.20",
 ]
 
 [tool.hatch.build.targets.wheel]
